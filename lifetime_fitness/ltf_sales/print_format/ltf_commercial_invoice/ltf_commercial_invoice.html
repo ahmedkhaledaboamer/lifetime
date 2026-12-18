@@ -1,0 +1,45 @@
+{%- from "lifetime_fitness/templates/print/ltf_macros.html" import n, styles, header, parties, footer -%}
+{%- set co = ltf_company(doc.company) -%}
+{%- set pack = ltf_packing(doc) -%}
+{{ styles(co.accent) }}
+<div class="ltf-p">
+	{{ header(doc, co, "Commercial Invoice", "", doc.name, False) }}
+	{{ parties(doc, co, False, "<div>Incoterm: " ~ (doc.incoterm or "EXW") ~ (" · Place: " ~ doc.named_place if doc.named_place else "") ~ "</div>") }}
+
+	<table class="lines" style="margin-top: 20px">
+		<thead><tr>
+			<th>#</th><th>Description</th><th>HS code</th><th>Origin</th>
+			<th class="r">Qty</th><th class="r">Unit price</th><th class="r">Amount</th>
+		</tr></thead>
+		<tbody>
+		{%- for row in doc.items %}
+			{%- set it = ltf_item(row.item_code) -%}
+			<tr>
+				<td>{{ loop.index }}</td>
+				<td>{{ row.item_name }}<div class="sub">{{ row.item_code }}</div></td>
+				<td>{{ it.hs if not it.service else "" }}</td>
+				<td>{{ "—" if it.service else it.origin }}</td>
+				<td class="r">{{ "%g" | format(row.qty | abs) }} {{ row.uom }}</td>
+				<td class="r">{{ n(row.rate) }}</td>
+				<td class="r">{{ n(row.amount) }}</td>
+			</tr>
+		{%- endfor %}
+		</tbody>
+	</table>
+	<div style="margin-top: 8px; font-size: 11px; color: #475569">
+		Packages: {{ pack.packages }} · Gross weight: {{ n(pack.kg) }} kg · We certify that this invoice is true and correct and that the goods are of the origin shown.
+	</div>
+
+	<table class="lay" style="margin-top: 18px"><tr>
+		<td></td>
+		<td style="width: 340px">
+			<table class="tot">
+				<tr><td>Total excluding VAT</td><td class="r">{{ n(doc.net_total) }}</td></tr>
+				<tr><td>VAT</td><td class="r">{{ n(doc.total_taxes_and_charges) }}</td></tr>
+				<tr><td><b>Total {{ doc.currency }}</b></td><td class="r"><b>{{ n(doc.grand_total) }}</b></td></tr>
+			</table>
+		</td>
+	</tr></table>
+
+	{{ footer(co) }}
+</div>

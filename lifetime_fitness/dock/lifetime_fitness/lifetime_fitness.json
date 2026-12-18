@@ -1,0 +1,118 @@
+{
+ "app": "lifetime_fitness",
+ "creation": "2026-12-17 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ltf-gauge-soft",
+   "link_to": "LTF Dashboard",
+   "link_type": "Sidebar",
+   "title": "Dashboard"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ltf-building-soft",
+   "link_to": "LTF Companies",
+   "link_type": "Sidebar",
+   "title": "Company Management"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ltf-hand-coins-soft",
+   "link_to": "LTF Sales",
+   "link_type": "Sidebar",
+   "title": "Sales & CRM"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ltf-shopping-cart-soft",
+   "link_to": "LTF Purchase",
+   "link_type": "Sidebar",
+   "title": "Purchase"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ltf-boxes-soft",
+   "link_to": "LTF Inventory",
+   "link_type": "Sidebar",
+   "title": "Inventory"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ltf-landmark-soft",
+   "link_to": "LTF Finance",
+   "link_type": "Sidebar",
+   "title": "Finance & Accounting"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ltf-wrench-soft",
+   "link_to": "LTF Service",
+   "link_type": "Sidebar",
+   "title": "Service"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ltf-id-card-soft",
+   "link_to": "LTF HR",
+   "link_type": "Sidebar",
+   "title": "HR & Payroll"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ltf-receipt-soft",
+   "link_to": "LTF Tax",
+   "link_type": "Sidebar",
+   "title": "Tax & E-Invoicing"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ltf-chart-soft",
+   "link_to": "LTF Reports",
+   "link_type": "Sidebar",
+   "title": "Financial Reports"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ltf-approvals-soft",
+   "link_to": "LTF Approvals",
+   "link_type": "Sidebar",
+   "title": "Workflow & Approvals"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ltf-users-soft",
+   "link_to": "LTF Users",
+   "link_type": "Sidebar",
+   "title": "User Management"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ltf-settings-soft",
+   "link_to": "LTF Settings",
+   "link_type": "Sidebar",
+   "title": "Settings"
+  }
+ ],
+ "modified": "2026-12-17 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "lifetime_fitness",
+ "owner": "Administrator",
+ "standard": 1
+}

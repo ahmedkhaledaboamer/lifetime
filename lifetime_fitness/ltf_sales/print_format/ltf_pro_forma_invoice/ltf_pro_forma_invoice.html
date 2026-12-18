@@ -1,0 +1,44 @@
+{%- from "lifetime_fitness/templates/print/ltf_macros.html" import n, styles, header, parties, footer -%}
+{%- set co = ltf_company(doc.company) -%}
+{%- set vr = ltf_vat_rate(doc) -%}
+{{ styles(co.accent) }}
+<div class="ltf-p">
+	{{ header(doc, co, "Pro Forma Invoice", "", "PF-" ~ doc.name, False) }}
+	{{ parties(doc, co, False) }}
+
+	<table class="lines" style="margin-top: 20px">
+		<thead><tr>
+			<th>#</th><th>Description</th><th class="r">Qty</th><th class="r">Rate</th>
+			<th class="r">Net</th><th class="r">VAT %</th><th class="r">VAT</th><th class="r">Total</th>
+		</tr></thead>
+		<tbody>
+		{%- for row in doc.items %}
+			{%- set net = row.net_amount or row.amount -%}
+			{%- set vat = (net * vr / 100) | round(2) -%}
+			<tr>
+				<td>{{ loop.index }}</td>
+				<td>{{ row.item_name }}<div class="sub">{{ row.item_code }}</div></td>
+				<td class="r">{{ "%g" | format(row.qty) }} {{ row.uom }}</td>
+				<td class="r">{{ n(row.net_rate or row.rate) }}</td>
+				<td class="r">{{ n(net) }}</td>
+				<td class="r">{{ "%.0f" | format(vr) }}</td>
+				<td class="r">{{ n(vat) }}</td>
+				<td class="r">{{ n(net + vat) }}</td>
+			</tr>
+		{%- endfor %}
+		</tbody>
+	</table>
+
+	<table class="lay" style="margin-top: 18px"><tr>
+		<td></td>
+		<td style="width: 340px">
+			<table class="tot">
+				<tr><td>Total excluding VAT</td><td class="r">{{ n(doc.net_total) }}</td></tr>
+				<tr><td>VAT</td><td class="r">{{ n(doc.total_taxes_and_charges) }}</td></tr>
+				<tr><td><b>Total {{ doc.currency }}</b></td><td class="r"><b>{{ n(doc.grand_total) }}</b></td></tr>
+			</table>
+		</td>
+	</tr></table>
+
+	{{ footer(co, "This pro forma invoice is a quotation for advance payment or import clearance. It is not a tax invoice and does not create a receivable.") }}
+</div>

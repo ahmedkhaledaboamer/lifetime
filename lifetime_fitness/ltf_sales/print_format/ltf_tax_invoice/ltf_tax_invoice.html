@@ -1,0 +1,71 @@
+{%- from "lifetime_fitness/templates/print/ltf_macros.html" import n, styles, header, parties, footer, ar -%}
+{%- set co = ltf_company(doc.company) -%}
+{%- set party = ltf_party(doc) -%}
+{%- set titles = ltf_titles(doc) -%}
+{%- set ksa = co.arabic -%}
+{%- set show_qr = co.zatca or co.show_qr -%}
+{%- set vr = ltf_vat_rate(doc) -%}
+{{ styles(co.accent) }}
+<div class="ltf-p">
+	{{ header(doc, co, titles[0], titles[1] if ksa else "", doc.name, ksa) }}
+	{{ parties(doc, co, ksa) }}
+
+	<table class="lines" style="margin-top: 14px">
+		<thead><tr>
+			<th>#</th><th>Description{{ ar("الوصف", ksa) }}</th><th class="r">Qty</th><th class="r">Rate</th>
+			<th class="r">Net</th><th class="r">VAT %</th><th class="r">VAT</th><th class="r">Total</th>
+		</tr></thead>
+		<tbody>
+		{%- for row in doc.items %}
+			{%- set net = row.net_amount or row.amount -%}
+			{%- set vat = (net * vr / 100) | round(2) -%}
+			{%- set extra = ltf_serials(row) -%}
+			<tr>
+				<td>{{ loop.index }}</td>
+				<td>{{ row.item_name }}<div class="sub">{{ row.item_code }}{% if extra %} · {{ extra }}{% endif %}</div></td>
+				<td class="r">{{ "%g" | format(row.qty | abs) }} {{ row.uom }}</td>
+				<td class="r">{{ n(row.net_rate or row.rate) }}</td>
+				<td class="r">{{ n(net) }}</td>
+				<td class="r">{{ "%.0f" | format(vr) }}</td>
+				<td class="r">{{ n(vat) }}</td>
+				<td class="r">{{ n(net + vat) }}</td>
+			</tr>
+		{%- endfor %}
+		</tbody>
+	</table>
+
+	<table class="lay" style="margin-top: 18px"><tr>
+		<td style="padding-right: 20px">
+			{%- if show_qr %}
+			{%- set payload = ltf_qr_payload(doc) -%}
+			<table class="lay"><tr>
+				<td style="width: 124px"><img src="{{ ltf_qr_image(payload) }}" style="width: 116px; height: 116px" alt="QR"></td>
+				<td class="qr-text">
+					{% if co.zatca %}ZATCA e-invoice QR (TLV, Base64): seller, VAT number, time, total with VAT and VAT amount.{% else %}E-invoice QR (TLV, Base64): seller, tax number, time, total and VAT.{% endif %}
+					<div class="mono payload">{{ payload }}</div>
+				</td>
+			</tr></table>
+			{%- endif %}
+		</td>
+		<td style="width: 340px">
+			<table class="tot">
+				<tr><td>Total excluding VAT{{ ar("الإجمالي غير شامل الضريبة", ksa) }}</td><td class="r">{{ n(doc.net_total) }}</td></tr>
+				<tr><td>VAT{{ ar("ضريبة القيمة المضافة", ksa) }}</td><td class="r">{{ n(doc.total_taxes_and_charges) }}</td></tr>
+				<tr><td><b>Total {{ doc.currency }}</b>{{ ar("الإجمالي", ksa) }}</td><td class="r"><b>{{ n(doc.grand_total) }}</b></td></tr>
+				{%- if doc.total_advance %}
+				<tr><td>Less advances received</td><td class="r">−{{ n(doc.total_advance) }}</td></tr>
+				<tr><td><b>Balance due {{ doc.currency }}</b></td><td class="r"><b>{{ n(doc.grand_total - doc.total_advance) }}</b></td></tr>
+				{%- endif %}
+			</table>
+		</td>
+	</tr></table>
+
+	{%- if co.terms or co.bank_details %}
+	<table class="lay" style="margin-top: 18px; font-size: 11px; color: #475569"><tr>
+		<td style="width: 50%; padding-right: 10px"><div class="cap" style="font-size: 10.5px">TERMS AND CONDITIONS{{ ar("الشروط والأحكام", ksa) }}</div>{{ co.terms }}</td>
+		<td style="width: 50%; padding-left: 10px"><div class="cap" style="font-size: 10.5px">PAYMENT DETAILS{{ ar("بيانات الدفع", ksa) }}</div>{{ co.bank_details }}</td>
+	</tr></table>
+	{%- endif %}
+
+	{{ footer(co) }}
+</div>

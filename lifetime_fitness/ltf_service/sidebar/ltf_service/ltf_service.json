@@ -1,0 +1,51 @@
+{
+ "app": "lifetime_fitness",
+ "creation": "2026-12-17 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Sidebar",
+ "header_icon": "ltf-wrench-soft",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "icon": "clipboard-check",
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Service Completion Notes",
+   "link_to": "Delivery Note",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "filters": "[[\"Delivery Note\", \"name\", \"like\", \"SCN-%\", false]]"
+  },
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "icon": "wrench",
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Service Items",
+   "link_to": "Item",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "filters": "[[\"Item\", \"item_group\", \"=\", \"Service\", false]]"
+  }
+ ],
+ "modified": "2026-12-17 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "LTF Service",
+ "name": "LTF Service",
+ "owner": "Administrator",
+ "standard": 1,
+ "title": "Service"
+}

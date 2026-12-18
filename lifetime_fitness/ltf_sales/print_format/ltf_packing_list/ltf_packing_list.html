@@ -1,0 +1,32 @@
+{%- from "lifetime_fitness/templates/print/ltf_macros.html" import n, styles, header, parties, footer -%}
+{%- set co = ltf_company(doc.company) -%}
+{%- set pack = ltf_packing(doc) -%}
+{{ styles(co.accent) }}
+<div class="ltf-p">
+	{{ header(doc, co, "Packing List", "", doc.name, False) }}
+	{{ parties(doc, co, False, ("<div>Marks: " ~ doc.name ~ "</div>")) }}
+
+	<table class="lines" style="margin-top: 20px">
+		<thead><tr>
+			<th>#</th><th>Description</th><th class="r">Qty</th><th class="r">Packages</th><th class="r">Gross weight (kg)</th>
+		</tr></thead>
+		<tbody>
+		{%- for p in pack.rows %}
+			<tr>
+				<td>{{ loop.index }}</td>
+				<td>{{ p.row.item_name }}<div class="sub">{{ p.row.item_code }}{% if p.serials %} · {{ p.serials }}{% endif %}</div></td>
+				<td class="r">{{ "%g" | format(p.row.qty | abs) }} {{ p.row.uom }}</td>
+				<td class="r">{{ p.packages }}</td>
+				<td class="r">{{ n(p.kg) }}</td>
+			</tr>
+		{%- endfor %}
+			<tr>
+				<td></td><td><b>Total</b></td><td></td>
+				<td class="r"><b>{{ pack.packages }}</b></td>
+				<td class="r"><b>{{ n(pack.kg) }}</b></td>
+			</tr>
+		</tbody>
+	</table>
+
+	{{ footer(co) }}
+</div>

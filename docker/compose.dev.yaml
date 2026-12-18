@@ -1,0 +1,31 @@
+# Development overlay for the Lifetime Fitness app: mounts the app source from
+# this app (lifetime_fitness_frappe) into every Frappe container so theme and code edits
+# show up without rebuilding the image. Use together with compose.yaml:
+#   docker compose -f compose.yaml -f compose.dev.yaml up -d
+x-ltf-env: &ltf-env
+  PYTHONPATH: /home/frappe/frappe-bench/apps/lifetime_fitness
+
+services:
+  configurator:
+    volumes:
+      - ..:/home/frappe/frappe-bench/apps/lifetime_fitness
+  backend:
+    environment: *ltf-env
+    volumes:
+      - ..:/home/frappe/frappe-bench/apps/lifetime_fitness
+      - ../lifetime_fitness/public:/home/frappe/frappe-bench/assets/lifetime_fitness:ro
+  frontend:
+    volumes:
+      - ../lifetime_fitness/public:/home/frappe/frappe-bench/assets/lifetime_fitness:ro
+  queue-long:
+    environment: *ltf-env
+    volumes:
+      - ..:/home/frappe/frappe-bench/apps/lifetime_fitness
+  queue-short:
+    environment: *ltf-env
+    volumes:
+      - ..:/home/frappe/frappe-bench/apps/lifetime_fitness
+  scheduler:
+    environment: *ltf-env
+    volumes:
+      - ..:/home/frappe/frappe-bench/apps/lifetime_fitness

@@ -1,0 +1,50 @@
+{
+ "app": "lifetime_fitness",
+ "creation": "2026-12-17 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Sidebar",
+ "header_icon": "ltf-approvals-soft",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "icon": "inbox",
+   "indent": 0,
+   "is_default_module": 1,
+   "keep_closed": 0,
+   "label": "Pending Approvals",
+   "link_to": "Workflow Action",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "filters": "[[\"Workflow Action\", \"status\", \"=\", \"Open\", false]]"
+  },
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "icon": "git-pull-request-arrow",
+   "indent": 0,
+   "is_default_module": 1,
+   "keep_closed": 0,
+   "label": "Workflows",
+   "link_to": "Workflow",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-17 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "LTF Approvals",
+ "name": "LTF Approvals",
+ "owner": "Administrator",
+ "standard": 1,
+ "title": "Workflow & Approvals"
+}

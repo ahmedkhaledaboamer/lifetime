@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" id="ltf-module-symbols">
+	<!-- Lifetime Fitness section icons for the dock and sidebar headers. Shapes from Lucide (ISC licence),
+	     drawn in Frappe's soft style: `soft-body` takes a light tint, `soft-accent` a stronger one. -->
+	<symbol id="icon-ltf-gauge-soft" viewBox="0 0 24 24" class="soft-icon">
+		<path d="M3.34 19a10 10 0 1 1 17.32 0Z" class="soft-body"/>
+		<path d="m12 14 4-4"/>
+		<circle cx="12" cy="14" r="1.6" class="soft-accent"/>
+	</symbol>
+	<symbol id="icon-ltf-building-soft" viewBox="0 0 24 24" class="soft-icon">
+		<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" class="soft-body"/>
+		<path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
+		<path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/>
+		<path d="M10 6h4M10 10h4M10 14h4"/>
+		<rect x="10" y="17" width="4" height="5" rx="0.8" class="soft-accent"/>
+	</symbol>
+	<symbol id="icon-ltf-hand-coins-soft" viewBox="0 0 24 24" class="soft-icon">
+		<path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/>
+		<path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/>
+		<path d="m2 16 6 6"/>
+		<circle cx="16" cy="9" r="2.9" class="soft-body"/>
+		<circle cx="6" cy="5" r="3" class="soft-accent"/>
+	</symbol>
+	<symbol id="icon-ltf-shopping-cart-soft" viewBox="0 0 24 24" class="soft-icon">
+		<path d="M5.12 7.05h16.83l-1.65 7.43a2 2 0 0 1-1.95 1.57H8.57a2 2 0 0 1-2-1.58Z" class="soft-body"/>
+		<path d="M2.05 2.05h2l2.66 12.42"/>
+		<circle cx="8" cy="21" r="1.4" class="soft-accent"/>
+		<circle cx="19" cy="21" r="1.4" class="soft-accent"/>
+	</symbol>
+	<symbol id="icon-ltf-boxes-soft" viewBox="0 0 24 24" class="soft-icon">
+		<path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3Z" class="soft-body"/>
+		<path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" class="soft-body"/>
+		<path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0Z" class="soft-accent"/>
+		<path d="m7 16.5-4.74-2.85M7 16.5l5-3M7 16.5v5.17M17 16.5l-5-3M17 16.5l4.74-2.85M17 16.5v5.17"/>
+	</symbol>
+	<symbol id="icon-ltf-landmark-soft" viewBox="0 0 24 24" class="soft-icon">
+		<path d="M12 2 20 7H4Z" class="soft-accent"/>
+		<path d="M12 2 20 7H4Z"/>
+		<rect x="4.5" y="9" width="15" height="10" rx="0.5" class="soft-body" stroke="none"/>
+		<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7"/>
+	</symbol>
+	<symbol id="icon-ltf-wrench-soft" viewBox="0 0 24 24" class="soft-icon">
+		<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94Z" class="soft-body"/>
+		<circle cx="5.6" cy="18.4" r="1.1" class="soft-accent"/>
+	</symbol>
+	<symbol id="icon-ltf-id-card-soft" viewBox="0 0 24 24" class="soft-icon">
+		<rect x="2" y="5" width="20" height="14" rx="2" class="soft-body"/>
+		<circle cx="9" cy="11" r="2" class="soft-accent"/>
+		<path d="M6.17 15a3 3 0 0 1 5.66 0M16 10h2M16 14h2"/>
+	</symbol>
+	<symbol id="icon-ltf-receipt-soft" viewBox="0 0 24 24" class="soft-icon">
+		<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" class="soft-body"/>
+		<path d="M14 8H8M16 12H8M13 16H8"/>
+	</symbol>
+	<symbol id="icon-ltf-chart-soft" viewBox="0 0 24 24" class="soft-icon">
+		<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5Z" class="soft-body"/>
+		<path d="M14 2v6h6"/>
+		<rect x="7.2" y="14.5" width="1.6" height="3.5" rx="0.6" class="soft-accent"/>
+		<rect x="11.2" y="11" width="1.6" height="7" rx="0.6" class="soft-accent"/>
+		<rect x="15.2" y="13" width="1.6" height="5" rx="0.6" class="soft-accent"/>
+	</symbol>
+	<symbol id="icon-ltf-approvals-soft" viewBox="0 0 24 24" class="soft-icon">
+		<circle cx="5" cy="6" r="3" class="soft-body"/>
+		<circle cx="19" cy="18" r="3" class="soft-accent"/>
+		<path d="M5 9v12M15 9l-3-3 3-3M12 6h5a2 2 0 0 1 2 2v7"/>
+	</symbol>
+	<symbol id="icon-ltf-users-soft" viewBox="0 0 24 24" class="soft-icon">
+		<circle cx="9" cy="7" r="4" class="soft-accent"/>
+		<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2Z" class="soft-body"/>
+		<path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+	</symbol>
+	<symbol id="icon-ltf-settings-soft" viewBox="0 0 24 24" class="soft-icon">
+		<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z" class="soft-body"/>
+		<circle cx="12" cy="12" r="3" class="soft-accent"/>
+	</symbol>
+	<symbol id="icon-ltf-app-soft" viewBox="0 0 24 24" class="soft-icon">
+		<path d="M6.5 6.5h11v11h-11Z" class="soft-body"/>
+		<path d="M3 9v6M21 9v6M6.5 6.5v11M17.5 6.5v11M6.5 12h11"/>
+	</symbol>
+</svg>
